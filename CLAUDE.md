@@ -22,7 +22,7 @@ No test framework is configured.
 
 A client-only React 19 + Vite app in plain JavaScript (JSX, no TypeScript). There is no backend, router, state library, or persistence: transactions live in `useState`, so a page reload resets them to the hardcoded sample data.
 
-The whole app is a single component, `src/App.jsx`, which holds the transaction list, the add-transaction form state, and the filter state. Totals and the filtered list are derived on each render rather than stored. The summary totals always cover all transactions; the type and category filters affect only the table.
+`src/App.jsx` holds all the state: the transaction list, the add-transaction form, and the filters. `src/Summary.jsx` receives the transactions as a prop and computes the totals. Totals and the filtered list are derived on each render rather than stored. The summary always gets the unfiltered transactions; the type and category filters affect only the table.
 
 A transaction is `{ id, description, amount, type, category, date }`, where `type` is `"income"` or `"expense"`, `category` comes from the `categories` array in `App.jsx`, and `date` is a `YYYY-MM-DD` string.
 
