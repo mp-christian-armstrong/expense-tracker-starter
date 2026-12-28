@@ -28,33 +28,61 @@ function TransactionForm({ onAdd }) {
   };
 
   return (
-    <div className="add-transaction">
-      <h2>Add Transaction</h2>
+    <section className="panel add-transaction">
+      <h2>Add transaction</h2>
       <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-        <input
-          type="number"
-          placeholder="Amount"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-        />
-        <select value={type} onChange={(e) => setType(e.target.value)}>
-          <option value="income">Income</option>
-          <option value="expense">Expense</option>
-        </select>
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
-          {categories.map(cat => (
-            <option key={cat} value={cat}>{cat}</option>
-          ))}
-        </select>
-        <button type="submit">Add</button>
+        <fieldset className="type-toggle">
+          <legend className="visually-hidden">Type</legend>
+          <label>
+            <input
+              type="radio"
+              name="type"
+              value="expense"
+              checked={type === "expense"}
+              onChange={(e) => setType(e.target.value)}
+            />
+            Expense
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="type"
+              value="income"
+              checked={type === "income"}
+              onChange={(e) => setType(e.target.value)}
+            />
+            Income
+          </label>
+        </fieldset>
+        <label className="field field-wide">
+          <span>Description</span>
+          <input
+            className="control"
+            type="text"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </label>
+        <label className="field">
+          <span>Amount ($)</span>
+          <input
+            className="control"
+            type="number"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
+        </label>
+        <label className="field">
+          <span>Category</span>
+          <select className="control" value={category} onChange={(e) => setCategory(e.target.value)}>
+            {categories.map(cat => (
+              <option key={cat} value={cat}>{cat}</option>
+            ))}
+          </select>
+        </label>
+        <button className="submit-btn" type="submit">Add transaction</button>
       </form>
-    </div>
+    </section>
   );
 }
 

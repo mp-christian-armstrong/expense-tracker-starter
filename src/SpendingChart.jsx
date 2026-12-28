@@ -1,9 +1,9 @@
 import { Bar, BarChart, LabelList, Tooltip, XAxis, YAxis } from 'recharts'
+import { formatAmount } from './format'
 
 const ROW_HEIGHT = 40;
 
-const formatAmount = (value) =>
-  value.toLocaleString('en-US', { style: 'currency', currency: 'USD', trailingZeroDisplay: 'stripIfInteger' });
+const capitalize = (text) => text[0].toUpperCase() + text.slice(1);
 
 function SpendingChart({ transactions }) {
   const totals = {};
@@ -25,39 +25,41 @@ function SpendingChart({ transactions }) {
   };
 
   return (
-    <div className="spending-chart">
-      <h2>Spending by Category</h2>
+    <section className="panel spending-chart">
+      <h2>Spending by category</h2>
       {data.length === 0 ? (
-        <p className="chart-empty">No expenses yet.</p>
+        <p className="empty">No expenses yet.</p>
       ) : (
         <BarChart
           responsive
           layout="vertical"
           data={data}
           style={{ width: '100%', height: data.length * ROW_HEIGHT }}
-          margin={{ top: 0, right: 80, bottom: 0, left: 0 }}
+          margin={{ top: 0, right: 72, bottom: 0, left: 0 }}
         >
           <XAxis type="number" hide />
           <YAxis
             type="category"
             dataKey="category"
-            width={100}
+            tickFormatter={capitalize}
+            width={96}
             interval={0}
-            axisLine={{ stroke: '#ddd' }}
+            axisLine={{ stroke: 'var(--line)' }}
             tickLine={false}
-            tick={{ fill: '#666', fontSize: 13 }}
+            tick={{ fill: 'var(--ink-muted)', fontSize: 14 }}
           />
           <Tooltip
             formatter={formatTooltip}
-            cursor={{ fill: '#f5f5f5' }}
-            itemStyle={{ color: '#333' }}
+            cursor={{ fill: 'var(--bg)' }}
+            contentStyle={{ border: '1px solid var(--line)', borderRadius: 8, boxShadow: '0 4px 16px rgb(23 33 30 / 0.12)' }}
+            itemStyle={{ color: 'var(--ink)' }}
           />
-          <Bar dataKey="total" fill="#257de0" maxBarSize={20} radius={[0, 4, 4, 0]}>
-            <LabelList dataKey="total" position="right" formatter={formatAmount} fill="#333" fontSize={13} />
+          <Bar dataKey="total" fill="var(--expense)" maxBarSize={18} radius={[0, 4, 4, 0]}>
+            <LabelList dataKey="total" position="right" formatter={formatAmount} fill="var(--ink)" fontSize={14} />
           </Bar>
         </BarChart>
       )}
-    </div>
+    </section>
   );
 }
 

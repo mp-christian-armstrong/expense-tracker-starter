@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project context
 
-This is the starter project for Mosh's Claude Code course. The original starter intentionally had a bug, poor UI, and messy code, which are being fixed step by step during the course. The totals bug is fixed and `App.jsx` has been split into components; the UI hasn't been reworked yet. If you notice a remaining problem while doing something else, mention it rather than fixing it unasked.
+This is the starter project for Mosh's Claude Code course. The original starter intentionally had a bug, poor UI, and messy code, which are being fixed step by step during the course. The totals bug is fixed and `App.jsx` has been split into components, and the UI has been restyled. If you notice a remaining problem while doing something else, mention it rather than fixing it unasked.
 
 ## Commands
 
@@ -32,7 +32,7 @@ Totals and the filtered list are derived on each render rather than stored.
 
 A transaction is `{ id, description, amount, type, category, date }`, where `amount` is a number, `type` is `"income"` or `"expense"`, `category` comes from the shared array in `src/categories.js`, and `date` is a `YYYY-MM-DD` string.
 
-Styles are plain CSS: global resets in `src/index.css`, everything else in `src/App.css`.
+Styles are plain CSS: design tokens (CSS variables) and global resets in `src/index.css`, everything else in `src/App.css`.
 
 ## Linting
 

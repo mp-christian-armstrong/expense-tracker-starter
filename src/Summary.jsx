@@ -1,3 +1,5 @@
+import { formatAmount } from './format'
+
 function Summary({ transactions }) {
   const totalIncome = transactions
     .filter(t => t.type === "income")
@@ -10,20 +12,20 @@ function Summary({ transactions }) {
   const balance = totalIncome - totalExpenses;
 
   return (
-    <div className="summary">
-      <div className="summary-card">
-        <h3>Income</h3>
-        <p className="income-amount">${totalIncome}</p>
+    <dl className="summary">
+      <div className="summary-balance">
+        <dt>Balance</dt>
+        <dd>{formatAmount(balance)}</dd>
       </div>
-      <div className="summary-card">
-        <h3>Expenses</h3>
-        <p className="expense-amount">${totalExpenses}</p>
+      <div>
+        <dt><span className="summary-dot income" />Income</dt>
+        <dd>{formatAmount(totalIncome)}</dd>
       </div>
-      <div className="summary-card">
-        <h3>Balance</h3>
-        <p className="balance-amount">${balance}</p>
+      <div>
+        <dt><span className="summary-dot expense" />Expenses</dt>
+        <dd>{formatAmount(totalExpenses)}</dd>
       </div>
-    </div>
+    </dl>
   );
 }
 

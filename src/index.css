@@ -1,3 +1,23 @@
+:root {
+  --bg: #f4f6f7;
+  --surface: #ffffff;
+  --ink: #17211e;
+  --ink-muted: #5a6864;
+  --line: #e2e7e6;
+  --line-strong: #84918d;
+  --brand: #12372d;
+  --on-brand-muted: #afcabf;
+  --accent: #17654f;
+  --accent-hover: #104c3b;
+  --income: #17714f;
+  --expense: #d9622b;
+  --danger: #b3261e;
+  --radius: 12px;
+  --radius-control: 8px;
+
+  color-scheme: light;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,7 +25,22 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #ffffff;
-  color: #333;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
