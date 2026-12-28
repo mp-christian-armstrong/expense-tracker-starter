@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project context
 
-This is the starter project for Mosh's Claude Code course. It intentionally ships with a bug, poor UI, and messy code, which are fixed step by step during the course. If you notice one of these problems while doing something else, mention it rather than fixing it unasked.
+This is the starter project for Mosh's Claude Code course. The original starter intentionally had a bug, poor UI, and messy code, which are being fixed step by step during the course. The totals bug is fixed and `App.jsx` has been split into components; the UI hasn't been reworked yet. If you notice a remaining problem while doing something else, mention it rather than fixing it unasked.
 
 ## Commands
 
@@ -22,15 +22,15 @@ No test framework is configured.
 
 A client-only React 19 + Vite app in plain JavaScript (JSX, no TypeScript). There is no backend, router, state library, or persistence: transactions live in `useState`, so a page reload resets them to the hardcoded sample data.
 
-`src/App.jsx` owns the transaction list and passes it to its children:
+`src/App.jsx` owns the transaction list and renders three child components, all in `src/`:
 
-- `Summary.jsx` computes the totals. It always gets the unfiltered transactions.
+- `Summary.jsx` computes the totals. It always gets the full, unfiltered list from `App`.
 - `TransactionForm.jsx` owns the form state, builds the new transaction (including `id` and `date`), and hands it to `App` through `onAdd`. It converts `amount` to a number, which the totals rely on.
-- `TransactionList.jsx` owns the filter state, so the type and category filters affect only the table.
+- `TransactionList.jsx` renders the table and owns the filter state, so the type and category filters affect only the table.
 
 Totals and the filtered list are derived on each render rather than stored.
 
-A transaction is `{ id, description, amount, type, category, date }`, where `type` is `"income"` or `"expense"`, `category` comes from the shared array in `src/categories.js`, and `date` is a `YYYY-MM-DD` string.
+A transaction is `{ id, description, amount, type, category, date }`, where `amount` is a number, `type` is `"income"` or `"expense"`, `category` comes from the shared array in `src/categories.js`, and `date` is a `YYYY-MM-DD` string.
 
 Styles are plain CSS: global resets in `src/index.css`, everything else in `src/App.css`.
 
