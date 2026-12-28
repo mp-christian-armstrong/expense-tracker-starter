@@ -22,9 +22,15 @@ No test framework is configured.
 
 A client-only React 19 + Vite app in plain JavaScript (JSX, no TypeScript). There is no backend, router, state library, or persistence: transactions live in `useState`, so a page reload resets them to the hardcoded sample data.
 
-`src/App.jsx` holds all the state: the transaction list, the add-transaction form, and the filters. `src/Summary.jsx` receives the transactions as a prop and computes the totals. Totals and the filtered list are derived on each render rather than stored. The summary always gets the unfiltered transactions; the type and category filters affect only the table.
+`src/App.jsx` owns the transaction list and passes it to its children:
 
-A transaction is `{ id, description, amount, type, category, date }`, where `type` is `"income"` or `"expense"`, `category` comes from the `categories` array in `App.jsx`, and `date` is a `YYYY-MM-DD` string.
+- `Summary.jsx` computes the totals. It always gets the unfiltered transactions.
+- `TransactionForm.jsx` owns the form state, builds the new transaction (including `id` and `date`), and hands it to `App` through `onAdd`. It converts `amount` to a number, which the totals rely on.
+- `TransactionList.jsx` owns the filter state, so the type and category filters affect only the table.
+
+Totals and the filtered list are derived on each render rather than stored.
+
+A transaction is `{ id, description, amount, type, category, date }`, where `type` is `"income"` or `"expense"`, `category` comes from the shared array in `src/categories.js`, and `date` is a `YYYY-MM-DD` string.
 
 Styles are plain CSS: global resets in `src/index.css`, everything else in `src/App.css`.
 
