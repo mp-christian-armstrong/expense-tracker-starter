@@ -9,11 +9,12 @@ function TransactionForm({ onAdd }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!description || !amount) return;
+    const cleanDescription = description.trim().replace(/\s+/g, " ");
+    if (!cleanDescription || !amount) return;
 
     const newTransaction = {
       id: Date.now(),
-      description,
+      description: cleanDescription,
       amount: Number(amount),
       type,
       category,

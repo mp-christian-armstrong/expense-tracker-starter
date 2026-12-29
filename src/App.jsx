@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Summary from './Summary'
-import SpendingChart from './SpendingChart'
+import SpendingCategories from './SpendingCategories'
 import TransactionForm from './TransactionForm'
 import TransactionList from './TransactionList'
 import './App.css'
@@ -37,7 +37,7 @@ function App() {
       <main className="container layout">
         <div className="sidebar">
           <TransactionForm onAdd={handleAdd} />
-          <SpendingChart transactions={transactions} />
+          <SpendingCategories transactions={transactions} />
         </div>
 
         <TransactionList transactions={transactions} onDelete={handleDelete} />

@@ -16,7 +16,7 @@ function SpendingCategories({ transactions }) {
   const totalSpending = data.reduce((sum, d) => sum + d.total, 0);
 
   return (
-    <section>
+    <section className="panel spending-categories">
       <h2>Spending</h2>
       {data.length === 0 ? (
         <p className="empty">No expenses yet.</p>
